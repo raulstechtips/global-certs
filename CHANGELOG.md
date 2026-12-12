@@ -11,7 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Set `argo-deploy-targets` and `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a `main` build updates `argo/dev/global-certs.yaml` in `cluster-config`; a release opens a `cluster-config` pull request for `argo/prod/global-certs.yaml`. The library no longer uses `project-name` as a default target ([DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)).
+- [DEVSECOPS-245](https://raulstechtips.atlassian.net/browse/DEVSECOPS-245)
+    - Fix CHANGELOG formatting
+    - Update Jenkins Shared Library to 1.0.0
+
+- [DEVSECOPS-239](https://raulstechtips.atlassian.net/browse/DEVSECOPS-239)
+    - Set `argo-deploy-targets` and `argo-release-targets` in `project-pipeline-config.yaml`. When `argo-deploy` is on, a `main` build updates `argo/dev/global-certs.yaml` in `cluster-config`; a release opens a `cluster-config` pull request for `argo/prod/global-certs.yaml`. The library no longer uses `project-name` as a default target.
 
 ### Fixed
 
