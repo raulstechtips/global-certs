@@ -42,7 +42,9 @@ existing InfisicalPushSecret name. Do not orphan-delete that push resource.
 | `infisical.push.credentialsRef.name`, `namespace` | Universal-auth Secret reference. |
 
 Each wildcard entry requests its domain and `*.<domain>`. The internal CA keeps
-ECDSA 256. All issuer references use `ClusterIssuer`. The export keeps
+ECDSA 256. It is valid for 1 year, renews 120 days before it expires, and keeps
+the same private key. Restart the workloads that load the CA at startup in those
+120 days. All issuer references use `ClusterIssuer`. The export keeps
 `includeAllSecrets: true`, `updatePolicy: Replace`, and `resyncInterval: 1m`.
 The chart does not set a deletion policy; it retains the live API default.
 

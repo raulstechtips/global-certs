@@ -10,7 +10,12 @@ spec:
   isCA: true
   commonName: {{ required "internalCA.commonName is required when internalCA.enabled is true" .Values.internalCA.commonName | quote }}
   secretName: {{ required "internalCA.secretName is required when internalCA.enabled is true" .Values.internalCA.secretName }}
+  duration: 8760h # 1 year
+  # Must be longer than the lifetime of the certificates that this CA signs.
+  renewBefore: 2880h # 120 days
   privateKey:
+    # A new key makes all certificates that this CA signed invalid. Change it only as a planned task.
+    rotationPolicy: Never
     algorithm: ECDSA
     size: 256
   issuerRef:
