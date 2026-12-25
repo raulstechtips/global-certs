@@ -10,7 +10,7 @@ internalCA:
 
 wildcardCertificates: []
 
-# Both the CA and public certificates retain the live reflector behavior.
+# Reflector copies the wildcard certificates. It must not copy the internal CA, because that Secret has the CA private key.
 secretTemplate:
   annotations:
     reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
