@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.1.0] - 2026-12-25
+
+### Added
+
 - [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
   - Add an optional `reflector` list to each entry in `wildcardCertificates`. It limits the namespaces that get a copy of the certificate Secret.
 
@@ -42,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.0] - 2026-11-08
 
-[Unreleased]: https://github.com/raulstechtips/global-certs/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/global-certs/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/raulstechtips/global-certs/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/global-certs/compare/0.1.0...1.0.0
 [0.1.0]: https://github.com/raulstechtips/global-certs/releases/tag/0.1.0
