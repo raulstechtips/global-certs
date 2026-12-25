@@ -2,27 +2,23 @@
 
 ## Purpose
 
-This chart creates the shared wildcard Certificates, the internal CA Certificate,
-and the InfisicalPushSecret that exports the CA key pair. It uses its own
+This chart creates the shared wildcard Certificates and the internal CA
+Certificate. The CA private key stays in namespace `cert-manager`. It uses its own
 templates. It has no upstream chart, dependency archive, or CRDs. `appVersion`
 is the resource bundle version, not a cert-manager version.
 
 ## Before first install
 
-1. Install cert-manager, the ClusterIssuers, the Infisical operator, and reflector.
+1. Install cert-manager, the ClusterIssuers, trust-manager, and reflector.
    This chart does not install these controllers.
-2. Make sure `universal-auth-credentials` exists in namespace `infisical`.
-   Do not put credentials or certificate private keys in chart values.
+2. Do not put credentials or certificate private keys in chart values.
 3. Review `cluster-config/apps/dev/global-certs.yaml`. It selects namespace-bound
-   Secret names, domains, issuers, and the Infisical connection.
+   Secret names, domains, and issuers.
 4. Build and publish the chart through CI. Replace `PENDING_CI_VERSION` in
    `cluster-config/argo/dev/global-certs.yaml` with the first CI chart version.
 5. Use manual sync for the Application handover. Review its resource list before
    sync. The new Application uses project `platform`, the existing destination
    `cert-manager`, and release name `global-certs`.
-
-No InfisicalSecret-to-StaticSecret migration is needed. The chart retains the
-existing InfisicalPushSecret name. Do not orphan-delete that push resource.
 
 ## Values reference
 
@@ -33,18 +29,12 @@ existing InfisicalPushSecret name. Do not orphan-delete that push resource.
 | `internalCA.secretName` | Fixed cluster-wide default: `raulstechtips-internal-ca-key-pair`. |
 | `internalCA.commonName` | Fixed cluster-wide default: `k8s-internal-ca.cluster.local`. |
 | `internalCA.issuer` | Fixed cluster-wide ClusterIssuer default: `selfsigned-issuer`. |
-| `internalCA.pushToInfisical` | Export the CA Secret; requires the CA to be enabled. |
-| `internalCA.secretPath` | Export path; default `/certificates/internal`. |
 | `wildcardCertificates` | List of `name`, `secretName`, `domain`, `issuer`; empty by default. |
+| `wildcardCertificates[].reflector` | List of namespaces that get a copy of the Secret. Omit it, or use `[]`, for all namespaces. |
 | `secretTemplate.annotations` | Reflector annotations copied to the wildcard certificate Secrets. The internal CA Secret has the CA private key, so reflector must not copy it. trust-manager shares its `ca.crt`. |
-| `infisical.projectSlug`, `environmentSlug` | Destination project and environment. |
-| `infisical.push.hostAPI` | Infisical API URL. |
-| `infisical.push.credentialsRef.name`, `namespace` | Universal-auth Secret reference. |
 
 Each wildcard entry requests its domain and `*.<domain>`. The internal CA keeps
-ECDSA 256. All issuer references use `ClusterIssuer`. The export keeps
-`includeAllSecrets: true`, `updatePolicy: Replace`, and `resyncInterval: 1m`.
-The chart does not set a deletion policy; it retains the live API default.
+ECDSA 256. All issuer references use `ClusterIssuer`.
 
 ## Upgrades
 

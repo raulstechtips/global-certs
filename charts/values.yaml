@@ -5,9 +5,8 @@ internalCA:
   secretName: raulstechtips-internal-ca-key-pair
   commonName: k8s-internal-ca.cluster.local
   issuer: selfsigned-issuer
-  pushToInfisical: false
-  secretPath: /certificates/internal
 
+# Each entry can have a `reflector` list of namespaces. Without it, reflector copies the Secret to all namespaces.
 wildcardCertificates: []
 
 # Reflector copies the wildcard certificates. It must not copy the internal CA, because that Secret has the CA private key.
@@ -15,12 +14,3 @@ secretTemplate:
   annotations:
     reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
     reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
-
-infisical:
-  projectSlug: ""
-  environmentSlug: ""
-  push:
-    hostAPI: ""
-    credentialsRef:
-      name: ""
-      namespace: ""
