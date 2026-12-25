@@ -1,6 +1,6 @@
 apiVersion: v2
 name: global-certs
-description: Shared wildcard certificates, internal CA, and Infisical CA export.
+description: Shared wildcard certificates and internal CA.
 type: application
 version: 1.1.0-main-c4acf-9
 appVersion: "1.0.0"

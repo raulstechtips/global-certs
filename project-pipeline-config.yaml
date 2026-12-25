@@ -1,6 +1,6 @@
 project-config:
   project-name: global-certs
-  project-description: "Helm chart for shared certificates and internal CA export"
+  project-description: "Helm chart for shared certificates and the internal CA"
   project-namespace: cert-manager
   publish-targets: [ghcr]
   argo-deploy-targets:

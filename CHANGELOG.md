@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Hotfix: Upgrade `jenkins-shared-library` from `1.0.0` to `1.1.0`.
 
+### Removed
+
+- [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
+  - Remove the push of the internal CA Secret to Infisical, because it exported the CA private key. The values `internalCA.pushToInfisical`, `internalCA.secretPath` and `infisical` are removed. Remove them from the environment values before you install this version, then delete the `InfisicalPushSecret` by hand.
+
 ### Fixed
 
 - [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
