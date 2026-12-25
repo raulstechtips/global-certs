@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [DEVSECOPS-246](https://raulstechtips.atlassian.net/browse/DEVSECOPS-246)
+  - Make the internal CA valid for 1 year instead of 90 days, and renew it 120 days before it expires. Set `rotationPolicy: Never`, because cert-manager 1.18 and later make a new private key at each renewal by default.
+
 ### Fixed
 
 ## [1.1.0] - 2026-12-25

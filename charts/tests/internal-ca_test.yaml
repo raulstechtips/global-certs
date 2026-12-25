@@ -26,5 +26,7 @@ tests:
             isCA: true
             commonName: ca.example.test
             secretName: fake-internal-ca-key-pair
-            privateKey: {algorithm: ECDSA, size: 256}
+            duration: 8760h
+            renewBefore: 2880h
+            privateKey: {rotationPolicy: Never, algorithm: ECDSA, size: 256}
             issuerRef: {name: fake-selfsigned-issuer, kind: ClusterIssuer}

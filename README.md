@@ -34,7 +34,9 @@ is the resource bundle version, not a cert-manager version.
 | `secretTemplate.annotations` | Reflector annotations copied to the wildcard certificate Secrets. The internal CA Secret has the CA private key, so reflector must not copy it. trust-manager shares its `ca.crt`. |
 
 Each wildcard entry requests its domain and `*.<domain>`. The internal CA keeps
-ECDSA 256. All issuer references use `ClusterIssuer`.
+ECDSA 256. It is valid for 1 year, renews 120 days before it expires, and keeps
+the same private key. Restart the workloads that load the CA at startup in those
+120 days. All issuer references use `ClusterIssuer`.
 
 ## Upgrades
 
