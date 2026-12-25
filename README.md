@@ -36,7 +36,7 @@ existing InfisicalPushSecret name. Do not orphan-delete that push resource.
 | `internalCA.pushToInfisical` | Export the CA Secret; requires the CA to be enabled. |
 | `internalCA.secretPath` | Export path; default `/certificates/internal`. |
 | `wildcardCertificates` | List of `name`, `secretName`, `domain`, `issuer`; empty by default. |
-| `secretTemplate.annotations` | Reflector annotations copied to all certificate Secrets. |
+| `secretTemplate.annotations` | Reflector annotations copied to the wildcard certificate Secrets. The internal CA Secret has the CA private key, so reflector must not copy it. trust-manager shares its `ca.crt`. |
 | `infisical.projectSlug`, `environmentSlug` | Destination project and environment. |
 | `infisical.push.hostAPI` | Infisical API URL. |
 | `infisical.push.credentialsRef.name`, `namespace` | Universal-auth Secret reference. |

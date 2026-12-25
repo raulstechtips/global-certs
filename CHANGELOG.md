@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [DEVSECOPS-251](https://raulstechtips.atlassian.net/browse/DEVSECOPS-251)
+  - Stop the reflection of the internal CA Secret, because it copied the CA private key to every namespace. trust-manager now shares only `ca.crt`, with the same Secret name. Install trust-manager and its `Bundle` before this version.
+
 ## [1.0.0] - 2026-12-12
 
 ### Changed
