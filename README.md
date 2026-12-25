@@ -30,6 +30,7 @@ is the resource bundle version, not a cert-manager version.
 | `internalCA.commonName` | Fixed cluster-wide default: `k8s-internal-ca.cluster.local`. |
 | `internalCA.issuer` | Fixed cluster-wide ClusterIssuer default: `selfsigned-issuer`. |
 | `wildcardCertificates` | List of `name`, `secretName`, `domain`, `issuer`; empty by default. |
+| `wildcardCertificates[].reflector` | List of namespaces that get a copy of the Secret. Omit it, or use `[]`, for all namespaces. |
 | `secretTemplate.annotations` | Reflector annotations copied to the wildcard certificate Secrets. The internal CA Secret has the CA private key, so reflector must not copy it. trust-manager shares its `ca.crt`. |
 
 Each wildcard entry requests its domain and `*.<domain>`. The internal CA keeps
