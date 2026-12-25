@@ -30,7 +30,3 @@ tests:
             renewBefore: 2880h
             privateKey: {rotationPolicy: Never, algorithm: ECDSA, size: 256}
             issuerRef: {name: fake-selfsigned-issuer, kind: ClusterIssuer}
-            secretTemplate:
-              annotations:
-                reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
-                reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"

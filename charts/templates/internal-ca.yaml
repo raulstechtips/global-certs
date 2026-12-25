@@ -21,6 +21,4 @@ spec:
   issuerRef:
     name: {{ required "internalCA.issuer is required when internalCA.enabled is true" .Values.internalCA.issuer }}
     kind: ClusterIssuer
-  secretTemplate:
-    {{- toYaml .Values.secretTemplate | nindent 4 }}
 {{- end }}
